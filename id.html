@@ -28,7 +28,7 @@ function show(){
   if(!v('i')&&!v('n')){el('div','body','Scan the QR code on an ID card to view it.',el('section','page','',s));return}
   if(/^#[0-9a-f]{6}$/i.test(v('k')))document.body.style.setProperty('--c',v('k'));
   const f=el('section','page','',s);el('div','head',v('c'),f);
-  const fb=el('div','body','',f);const im=el('img','photo','',fb);im.alt='Employee photo';im.onerror=()=>im.remove();im.src='photo-'+v('i').replace(/[^A-Za-z0-9_-]/g,'-')+'.jpg';el('div','name',v('n'),fb);el('div','pos',v('p'),fb);field('Department',v('d'),fb);
+  const fb=el('div','body','',f);const im=el('img','photo','',fb);im.alt='Employee photo';const base='photo-'+v('i').replace(/[^A-Za-z0-9_-]/g,'-'),ext=['.jpg','.jpeg','.png','.JPG'];let t=0;im.onerror=()=>{if(++t<ext.length)im.src=base+ext[t];else{const w=document.createElement('div');w.textContent='No photo found. Upload a file named '+base+'.jpg beside id.html.';im.replaceWith(w)}};im.src=base+ext[0];el('div','name',v('n'),fb);el('div','pos',v('p'),fb);field('Department',v('d'),fb);
   el('div','foot','ID '+v('i'),f);
   const r=el('section','page back','',s);el('div','head','Back of ID',r);
   const rb=el('div','body','',r);field('Blood type',v('b'),rb);
